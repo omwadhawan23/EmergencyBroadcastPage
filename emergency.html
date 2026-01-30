@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 CDBS: Emergency Broadcast</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-main: #e0e0e0;
+            --text-dim: #888;
+            --alert-red: #ff3b3b;
+            --caution-yellow: #ffd700;
+            --safe-green: #00ff41;
+            --border-color: #333;
+            --font-stack: 'Courier New', Courier, monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            background: #111;
+        }
+
+        /* HEADER */
+        header { border-bottom: 2px solid var(--text-dim); padding-bottom: 10px; margin-bottom: 20px; }
+        h1 { font-size: 1.2rem; margin: 0 0 5px 0; text-transform: uppercase; letter-spacing: 1px; }
+        .meta-data { font-size: 0.8rem; color: var(--text-dim); display: flex; justify-content: space-between; }
+        .blink { animation: blinker 1.5s linear infinite; color: var(--alert-red); font-weight: bold; }
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        /* ALERTS */
+        .alert-box {
+            border: 2px solid var(--alert-red);
+            background-color: rgba(255, 59, 59, 0.1);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 10px solid var(--alert-red);
+        }
+        .alert-title { color: var(--alert-red); font-weight: bold; display: block; margin-bottom: 5px; text-transform: uppercase; }
+
+        /* GENERAL SECTIONS */
+        .section-title { background: var(--border-color); padding: 5px 10px; font-size: 0.9rem; margin-bottom: 10px; color: #fff; display: block; }
+        
+        /* TABLE STYLES */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 0.9rem; }
+        td { padding: 8px; border-bottom: 1px solid var(--border-color); }
+        .status-dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+        .dot-red { background-color: var(--alert-red); box-shadow: 0 0 5px var(--alert-red); }
+        .dot-green { background-color: var(--safe-green); box-shadow: 0 0 5px var(--safe-green); }
+        .dot-yellow { background-color: var(--caution-yellow); }
+
+        /* --- NEW: SAFETY PROTOCOLS SECTION --- */
+        .protocol-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .protocol-box {
+            flex: 1 1 100%;
+            border: 1px dashed var(--border-color);
+            padding: 10px;
+        }
+
+        .protocol-header {
+            font-weight: bold;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .do-list, .dont-list { list-style: none; padding: 0; margin: 0; }
+        .do-list li::before { content: "✔"; color: var(--safe-green); margin-right: 10px; }
+        .dont-list li::before { content: "✖"; color: var(--alert-red); margin-right: 10px; }
+        .checklist li::before { content: "☐"; color: var(--caution-yellow); margin-right: 10px; }
+
+        /* CARDS */
+        .card-grid { display: grid; gap: 15px; margin-bottom: 25px; }
+        .card { border: 1px solid var(--border-color); padding: 15px; background: #161616; }
+        .card h3 { margin-top: 0; font-size: 1rem; border-bottom: 1px dashed var(--text-dim); padding-bottom: 5px; }
+        .card ul { padding-left: 20px; margin-bottom: 0; }
+
+        /* FEED & FOOTER */
+        .feed-item { font-size: 0.85rem; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #222; }
+        .feed-time { color: var(--safe-green); font-weight: bold; }
+        .feed-user { color: var(--caution-yellow); }
+        footer { text-align: center; font-size: 0.75rem; color: var(--text-dim); margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 10px; }
+
+        @media (min-width: 600px) {
+            .card-grid { grid-template-columns: 1fr 1fr; }
+            .full-width { grid-column: span 2; }
+            .protocol-box { flex: 1 1 45%; } /* Two columns for protocols on larger screens */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📡 CIVIL DEFENSE NETWORK</h1>
+        <div class="meta-data">
+            <span>NODE: 844-Alpha</span>
+            <span>CONN: <span class="blink">UNSTABLE (2G)</span></span>
+        </div>
+    </header>
+
+    <section>
+        <div class="alert-box">
+            <span class="alert-title">🚨 CRITICAL: SECTOR 4 BREACHED</span>
+            Main St. Bridge barricade has fallen. Horde moving West. <strong>EVACUATE TO ROOFTOPS.</strong>
+        </div>
+        
+        <div class="alert-box" style="border-color: var(--caution-yellow); border-left-color: var(--caution-yellow); background: rgba(255, 215, 0, 0.05);">
+            <span class="alert-title" style="color: var(--caution-yellow);">⚠️ WARNING: WATER CONTAMINATION</span>
+            Reservoir compromised. Boil all water for 10 minutes minimum.
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">🛡️ CIVILIAN SURVIVAL PROTOCOLS</div>
+        <div class="protocol-container">
+            
+            <div class="protocol-box" style="border-color: var(--safe-green);">
+                <span class="protocol-header" style="color: var(--safe-green);">✅ ACTIONABLE DO'S</span>
+                <ul class="do-list">
+                    <li><strong>Aim for the Head:</strong> Body shots are ineffective. destroy the brain.</li>
+                    <li><strong>Layer Clothing:</strong> Thick denim/leather helps prevent bites.</li>
+                    <li><strong>Map Your Exits:</strong> Always have two ways out of any room.</li>
+                    <li><strong>Purify Water:</strong> Bleach ratio: 8 drops per gallon.</li>
+                </ul>
+            </div>
+
+            <div class="protocol-box" style="border-color: var(--alert-red);">
+                <span class="protocol-header" style="color: var(--alert-red);">⛔ FATAL ERRORS (DON'T)</span>
+                <ul class="dont-list">
+                    <li><strong>Don't Use Fire:</strong> It attracts them and spreads uncontrollably.</li>
+                    <li><strong>Don't Go Underground:</strong> Subways and sewers are death traps.</li>
+                    <li><strong>Don't Split Up:</strong> Solo survivors have a 90% mortality rate.</li>
+                    <li><strong>Don't Drive:</strong> Gridlock makes cars coffins. Walk/Bike only.</li>
+                </ul>
+            </div>
+
+            <div class="protocol-box full-width" style="border-color: var(--text-dim);">
+                <span class="protocol-header">🏠 SHELTER FORTIFICATION</span>
+                <ul class="checklist">
+                    <li>Block ground-floor windows (Use furniture/plywood).</li>
+                    <li>Fill bathtubs/sinks with water (in case pressure fails).</li>
+                    <li>Blackout curtains (Light attracts looters and infected).</li>
+                    <li>Create a "Noise Trap" (Cans on a string) at entry points.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">📊 INFRASTRUCTURE STATUS</div>
+        <table>
+            <tr>
+                <td>Power Grid</td>
+                <td><span class="status-dot dot-red"></span>OFFLINE</td>
+            </tr>
+            <tr>
+                <td>Cell Network</td>
+                <td><span class="status-dot dot-yellow"></span>SMS ONLY</td>
+            </tr>
+            <tr>
+                <td>Safe Zone A (Stadium)</td>
+                <td><span class="status-dot dot-green"></span>SECURE</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <div class="section-title">📋 FIELD GUIDES</div>
+        <div class="card-grid">
+            <div class="card">
+                <h3>🎒 SCAVENGING PRIORITY</h3>
+                <ul>
+                    <li>1. Water / Filters</li>
+                    <li>2. Medical (Antibiotics)</li>
+                    <li>3. Weapons (Blunt > Ammo)</li>
+                    <li>4. Canned Food</li>
+                </ul>
+            </div>
+
+            <div class="card full-width" style="border-color: var(--safe-green);">
+                <h3 style="color: var(--safe-green);">📍 EXTRACTION: PIER 42</h3>
+                <p><strong>Window:</strong> Tomorrow 06:00 - 07:00</p>
+                <p><strong>Signal:</strong> Green Smoke / Bright Cloth</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">💬 LOCAL COMMS (SMS RELAY)</div>
+        <div class="feed-item">
+            <span class="feed-time">[16:04]</span> <span class="feed-user">User_Sarge:</span>
+            Don't go to the Mall. It's a trap.
+        </div>
+        <div class="feed-item">
+            <span class="feed-time">[15:45]</span> <span class="feed-user">Medic_Jen:</span>
+            Pharmacy on 5th is barricaded. I have antibiotics.
+        </div>
+    </section>
+
+    <footer>
+        <span style="color: var(--safe-green);">BATTERY SAVER ACTIVE</span>
+    </footer>
+</div>
+
+</body>
+</html>
